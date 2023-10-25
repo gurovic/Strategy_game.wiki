@@ -11,6 +11,6 @@
 -
 <hr>
 
-# С какими классами взаимодействует `Tournament`
+# С какими классами взаимодействует `TournamentSystem`
 - `PlayersInTournament`
 - `Game`
