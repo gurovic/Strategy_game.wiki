@@ -11,10 +11,10 @@
 
 #### Вспомогательный класс `PlayersInBattles`
 Поля
-`player`
-`battle`
-`number`
-`strategy`
-`strategy_end`
-`is_win`
-`points`
+* `player`
+* `battle`
+* `number`
+* `strategy`
+* `strategy_end`
+* `is_win`
+* `points`
