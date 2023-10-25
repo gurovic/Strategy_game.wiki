@@ -11,10 +11,10 @@
 
 #### Вспомогательный класс `PlayersInBattles`
 Поля
-* `player`
-* `battle`
-* `number`
-* `strategy`
-* `strategy_end`
-* `is_win`
-* `points`
+* `player` - игрок
+* `battle` - батл, в котором игрок участвовал
+* `number` - номер игрока в батле
+* `strategy` - ссылка на класс `UploadFile`
+* `strategy_end` - результат работы стратегии (OK, TL, ... )
+* `is_win` - подил/нет
+* `points` - количество очков
