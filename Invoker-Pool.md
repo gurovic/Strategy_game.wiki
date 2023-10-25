@@ -9,7 +9,7 @@ _`InvokerPool`_ - класс который хранит в себе все `I
 
 ##### Константы
 
-- `ALL_INVOKERS_COUNT` - количество всех `Invoker`
+- `ALL_INVOKERS_COUNT` - количество всех `Invoker`  берется из `SETTINGS.py`
 - `GET_FREE_INVOKERS_COUNT_INVOKERS` - текст для логирования запросов на взятие количества свободных `Invoker`
 - `FREE_INVOKER` - текст для логирования запросов на освобождение какого-либо `Invoker`
 - `GET_INVOKERS` - текст для логирования запросов на занятие некоторых `Invoker`
@@ -37,6 +37,6 @@ _`InvokerPool`_ - класс который хранит в себе все `I
 ---
 #### С какими классами взаимодействует `InvokerPool`
 
-- `InvokerMultiRequestPriorityQueue`
-- `InvokerRequest`
+- `InvokerMultiRequestPriorityQueue` - вызывает метод `get` у `InvokerPool`, когда нужно будет забронировать какое-то кол-во инвокеров
+- `InvokerRequest` - вызывает метод `free`, когда он получил `InvokerReport`, в метод передает `id` Инвокера
 - `Logger`
