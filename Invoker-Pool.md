@@ -33,7 +33,7 @@ _`InvokerPool`_ - класс, который хранит в себе все `
     1. Метод вызывается `InvokerRequest` после завершение его работы с данным ему `Invoker`
     2. Метод принимает `id` `Invoker`, затем обновляет количество свободных `Invoker` и меняет статус по `id` с **WORKING** на **FREE**
 - `get(need_count)`
-    1. Метод вызывается `InvokerMultiRequestPriorityQueue` и передается количество нужных ему `Invoker` после чего `InvokerPool` меняет статус такого количества `Invoker` с **FREE** на **WORKING** и возвращает список `id` `Invoker`, статус которых он поменял.
+    1. Метод вызывается `InvokerMultiRequestPriorityQueue` и принимает количество нужных ему `Invoker` после чего `InvokerPool` меняет статус такого количества `Invoker` с **FREE** на **WORKING** и возвращает список `id` `Invoker`, статус которых он поменял.
 
 ---
 #### С какими классами взаимодействует `InvokerPool`
