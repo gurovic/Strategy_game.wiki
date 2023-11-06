@@ -24,6 +24,6 @@
 	Отдает команду запуска `InvokerRequest.run(self)`.
 - `Invoker`
 	Запускается `current_invoker`.
-	Также `Invoker` вызывает `InvokerRequest.notify()`
+	Также `Invoker` вызывает `InvokerRequest.notify()`.
 - `InvokerPool`
-	Функция `run` использует `InvokerPool.free()`
+	Функция `run` использует `InvokerPool.free()`.
