@@ -1,5 +1,5 @@
 #### Определение
-`InvokerMultiRequestPriorityQueue` - класс, который хранит список `InvokerMultiRequest` и используя `InvokerPool` передаёт им свободные инвокеры и запускает их.
+`InvokerMultiRequestPriorityQueue` - класс, который хранит список `InvokerMultiRequest` и, используя `InvokerPool`, передаёт им свободные инвокеры и запускает их.
 #### Переменные которые хранит `InvokerMultiRequestPriorityQueue`
 
 ##### Константы
