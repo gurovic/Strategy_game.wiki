@@ -8,15 +8,15 @@
 
 media разбит на 4 подпапки:
 
-- exe_files
+- exe_files:
 
 	Тут хранятся файлы с форматом exe
-- user_contests/example_contest
+- user_contests/example_contest:
 
 	тут хранятся коды участников: их стратегии
-- user_logs
+- user_logs:
 
 	Тут хранятся Invoker_report, точнее - результаты работы кода, компилятора и.т.п
-- user_uploads
+- user_uploads:
 
 	Тут есть три подпапки: images, music, videos. Где хранятся картинки, музыка и видео соответственно.
