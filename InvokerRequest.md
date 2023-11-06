@@ -23,7 +23,7 @@
 - `InvokerMultiRequest`
 	Отдает команду запуска `InvokerRequest.run(self)`.
 - `Invoker`
-	Запускается `current_Invoker`.
+	Запускается `current_invoker`.
 	Также `Invoker` вызывает `InvokerRequest.notify()`
 - `InvokerPool`
 	Функция `run` использует `InvokerPool.free()`
