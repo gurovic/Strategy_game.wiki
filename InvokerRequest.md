@@ -14,9 +14,9 @@
 	- Передается `current_invoker`.
 - `run(self, current_invoker, preserve_files)`
 	`InvokerMultiRequest` использует эту функцию, когда запускает содержащиеся в себе `InvokerRequest`.
-	1. `IvnokerRequest` запускает переданный `current_invoker`. После запуска формируется `report`.
+	1. `InvokerRequest` запускает переданный `current_invoker`. После запуска формируется `report`.
 	2. После завершения работы, вызывается `InvokerPool.free(current_invoker.id)`, таким образом переданный ранее `Invoker` помечается, как свободный.
-	В зависимости от значения `preserve_files`, сохраняет вайлы, созданные во время запуска
+	В зависимости от значения `preserve_files`, сохраняет, или не сохраняет файлы, созданные во время запуска.
 - `notify(self)`
 	Запускает `InvokerMultiRequest.notify(report)`.
 #### С какими классами взаимодействует
