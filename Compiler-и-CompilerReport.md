@@ -25,7 +25,7 @@ Compiler получает файл с исходным кодом програм
 - `time` - время, которое заняла компиляция
 - `date_created` - дата создания репорта
 - `status` - статус компиляции (OK, ERROR)
-- `error` - текст ошибки, если `status` ERROR
+- `error` - текст ошибки, если status равен ERROR
 - `invoker_report` - foreignkey на InvokerReport
 
  
