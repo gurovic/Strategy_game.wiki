@@ -16,7 +16,7 @@
 #### Методы класса `Invoker`
 
 - `__init__` - инициализирует экземпляр `Invoker` со статусом 0.
-- `run(command, std_in)` - принимает строку `command`, выполняет переданную команду, запускается `InvokerPool`.
+- `run(command, stdin)` - принимает строку `command`, выполняет переданную команду, запускается `InvokerPool`.
 - `sending_verdict` - уведомляет `InvokerRequest` о выполнении команды.
 
 ---
