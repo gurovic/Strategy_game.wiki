@@ -10,7 +10,9 @@
 #### Публичные методы
 - `__init__(self, run_command, subscribers)`
 	- Определяется `time_created`;
-	- Передается `current_invoker`.
+	- Передается `current_invoker`;
+- Передается `subscribers`.
+
 - `run(self, current_invoker, preserve_files)`
 	`InvokerMultiRequest` использует эту функцию, когда запускает содержащиеся в себе `InvokerRequest`.
 	1. `InvokerRequest` запускает переданный `current_invoker` с аргументом `run_command`. После запуска формируется `report`.
