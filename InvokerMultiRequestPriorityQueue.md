@@ -2,6 +2,8 @@
 
 `InvokerMultiRequestPriorityQueue` - класс, который хранит список `InvokerMultiRequest` и, используя `InvokerPool`, передаёт им свободные инвокеры и запускает их.
 
+---
+
 #### Переменные которые хранит `InvokerMultiRequestPriorityQueue`
 
 ##### Константы
@@ -14,6 +16,8 @@
 
 `invoker_pool` - Поддерживание сущности текущего `invokerPool`.
 
+---
+
 #### Глобальные функции
 
 `__init__` - инициализирует себя самостоятельно.
@@ -22,10 +26,12 @@
 
 `add(invokerMultiRequest, priority)` - добавляет `invokerMultiRequest` в очередь с его приоритетом.
 
+---
+
 #### С какими классами взаимодействует
 
 `InvokerPool` для получения списка свободных `Invoker`.
 
 `InvokerMultiRequest` для получения кол-ва необходимых `Invoker`.
 
-
+---
