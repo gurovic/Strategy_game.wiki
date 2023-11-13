@@ -17,7 +17,7 @@
 
 - `__init__` - инициализирует экземпляр `Invoker` со статусом 0.
 - `run(command, stdin)` - принимает строку `command` и буфер ввода `stdin`, выполняет переданную команду, запускается `InvokerMultiRequestPriorityQueue`.
-- `sending_verdict` - уведомляет `InvokerRequest` о выполнении команды.
+- `sending_verdict` - уведомляет `InvokerRequest` и `InvokerMultiRequestPriorityQueue` о выполнении команды.
 
 ---
 
