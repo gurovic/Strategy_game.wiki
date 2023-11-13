@@ -7,7 +7,7 @@
 
 #### Поля `Invoker`
 
-- `subscriber` - объект класса `InvokerRequest`, который будет уведомлен о завершении выполнения команды
+- `subscriber` - объект класса `InvokerRequest`, который будет уведомлен о завершении выполнения команды (в `InvokerRequest` должен быть метод `notify`)
 
 - `working_status` - текущий статус исполнителя, который может быть 0 (свободен) или 1 (занят).
 
@@ -17,7 +17,7 @@
 
 - `__init__` - инициализирует экземпляр `Invoker` со статусом 0.
 - `run(command, stdin)` - принимает строку `command` и буфер ввода `stdin`, выполняет переданную команду, запускается `InvokerMultiRequestPriorityQueue`.
-- `sending_verdict` - уведомляет `InvokerRequest` и `InvokerMultiRequestPriorityQueue` о выполнении команды.
+- `sending_verdict` - уведомляет `InvokerRequest` и `InvokerMultiRequestPriorityQueue` о выполнении команды, запускается `run` по окончании процесса.
 
 ---
 
