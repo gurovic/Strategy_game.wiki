@@ -16,7 +16,7 @@
 #### Методы класса `Invoker`
 
 - `__init__` - инициализирует экземпляр `Invoker` со статусом 0.
-- `run(command, stdin)` - принимает строку `command`, выполняет переданную команду, запускается `InvokerMultiRequestPriorityQueue`.
+- `run(command, stdin)` - принимает строку `command` и буфер ввода `stdin`, выполняет переданную команду, запускается `InvokerMultiRequestPriorityQueue`.
 - `sending_verdict` - уведомляет `InvokerRequest` о выполнении команды.
 
 ---
