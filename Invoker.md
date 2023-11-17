@@ -1,29 +1,12 @@
-### Invoker
-#### Определение
+# Invoker
+Класс, отвечающий за запуск команды в изолированной среде.
 
-`Invoker` - класс, отвечающий за выполнение внешних команд в подпроцессах. Каждый экземпляр `Invoker` может выполнять одну команду за раз и сообщать о её завершении подписчикам. `Invoker` создается `InvokerPool`.
+## Атрибуты	
+- `status` - значение из `InvokerStatus` (по дефолту FREE)
+- `environment` - подкласс `InvokerEnvironment` (если в настройках используется параметр `USE_DOCKER`, то это `DockerEnvironment`, иначе `NormalEnvironment`)
 
----
-
-#### Поля `Invoker`
-
-- `subscriber` - объект класса `InvokerRequest`, который будет уведомлен о завершении выполнения команды (в `InvokerRequest` должен быть метод `notify`)
-
-- `working_status` - текущий статус исполнителя, который может быть 0 (свободен) или 1 (занят).
-
----
-
-#### Методы класса `Invoker`
-
-- `__init__` - инициализирует экземпляр `Invoker` со статусом 0.
-- `run(command, stdin)` - принимает строку `command` и буфер ввода `stdin`, выполняет переданную команду, запускается `InvokerMultiRequestPriorityQueue`.
-- `sending_verdict` - уведомляет `InvokerRequest` и `InvokerMultiRequestPriorityQueue` о выполнении команды, запускается `run` по окончании процесса.
-
----
-
-#### Ограничения выполнения команды
-
-Ограничения выполнения команды по типу TL, ML будут прописаны в докере.
-
----
-
+## Методы
+- `__init__(self)` - заполняет аттрибуты стандартными значениями.
+- `run(self, command, files=None, preserve_files=None, timelimit=None, callback=None)` - метод, отвечающий за запуск `environment.launch` с параметрами command, filesystem (создаётся из files), preserve_files и timelimit. По выполнению запуска генерирует репорт и отправляет его на callback.
+- `make_report(self, result) -> InvokerReport` - метод, отвечающая за генерацию из `RunResult` объекта модели `InvokerReport`.
+- `send_report(self, report, callback=None)` - метод, отвечающая за отправку report на callback, если таковой присутствует.
