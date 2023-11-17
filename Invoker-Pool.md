@@ -10,9 +10,8 @@
 
 #### Публичные методы
 
-- `__init__(self, max_invoker_count)` -
-    -  Инициализирует текущий `InvokerPool` и добавляет в него необходимое количество `Invoker`.
-    -  `get(self, need_count)` - Возвращает массив из `Invoker` необходимого размера, в случае недостаточно количества `Invoker` возращает `LowInvokerCap` as `Exceptions`.
+- `__init__(self, max_invoker_count)` - Инициализирует текущий `InvokerPool` и добавляет в него необходимое количество `Invoker`.
+-  `get(self, need_count)` - Возвращает массив из `Invoker` необходимого размера, в случае недостаточно количества `Invoker` возращает `LowInvokerCap` as `Exceptions`.
 
 #### Взаимодействие:
 - `InvokerMultiRequestPriorityQueue` может запросить `IP.free_invokers_count` и получить количество свободных `Invoker`. В случае, если `Invoker` достаточно для какой-то задачи, то запросить `IP.get(need_count)` для получения массива свободных `Invoker`.
