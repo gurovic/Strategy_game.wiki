@@ -1,37 +1,17 @@
 #### Определение
 
-`InvokerMultiRequestPriorityQueue` - класс, который хранит список `InvokerMultiRequest` и, используя `InvokerPool`, передаёт им свободные инвокеры и запускает их.
+`InvokerMultiRequestPriorityQueue` - класс, являющийся `Singleton`, отвечающий за помещение, хранение и запуск `InvokerMultiRequest`.
 
----
+#### Атрибуты
 
-#### Переменные которые хранит `InvokerMultiRequestPriorityQueue`
+- `invoker_multi_request_queue` - Очередь `InvokerMultiRequest`, поддерживающая их в порядке приоритета.
+- `invoker_pool` - `InvokerPool`, прикрепленный к текущему `InvokerMultiRequestPriorityQueue`.
 
-##### Константы
+#### Публичные методы
 
-`SELECTEDINVOKERS, MULTIREQUESTADDED, MULTIREQUESTSELECTED, MULTIREQUESTLAUNCHED` - Для логирования выданных инвокеров, добавленных реквестов, выбранных реквестов и запущенных реквестов соответственно.
+- `__init__(self)` - Инициализирует привязанную `PriorityQueue` и `InvokerPool`.
+-  `add(self, IMR)` - Добавляет `InvokerMultiRequest` с последующим запуском `self.run()`.
+- `run(self)` - При наличии выбирает самый приоритетный `InvokerMultiRequest` в очереди и запускает его если `Invoker` в `InvokerPool` достаточно, после чего опять запускает `self.run()`. В случае невозможности запустить `InvokerMultiRequest` ждёт освобождения `Invoker` или добавления нового `InvokerMultiRequest`.
 
-##### Другие Переменные
-
-`invoker_multi_request_priority_queue` - Очередь `InvokerMultiRequest` в формате `{Priority, InvokerMultiRequest}`.
-
-`invoker_pool` - Поддерживание сущности текущего `invokerPool`.
-
----
-
-#### Глобальные функции
-
-`__init__` - инициализирует себя самостоятельно.
-
-`run` - выбирает самый приоритетный `invokerMultiRequest` из очереди и запускает его.
-
-`add(invokerMultiRequest, priority)` - добавляет `invokerMultiRequest` в очередь с его приоритетом.
-
----
-
-#### С какими классами взаимодействует
-
-`InvokerPool` для получения списка свободных `Invoker`.
-
-`InvokerMultiRequest` для получения кол-ва необходимых `Invoker`.
-
----
+#### Взаимодействие:
+- `InvokerMultiRequestPriorityQueue` может запросить `IP.free_invokers_count` и получить количество свободных `Invoker`. В случае, если `Invoker` достаточно для какой-то задачи, то `IMRPQ` запрашивает `IP.get(need_count)` для получения массива свободных `Invoker`.
