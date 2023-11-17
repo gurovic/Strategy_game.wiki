@@ -2,6 +2,8 @@ Welcome to the Strategy_game wiki!
 
 Документация по инвокерам:
 
+[File](https://github.com/gurovic/Strategy_game/wiki/File)
+
 [Invoker](https://github.com/gurovic/Strategy_game/wiki/Invoker)
 
 [InvokerReport](https://github.com/gurovic/Strategy_game/wiki/InvokerReport)
