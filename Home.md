@@ -1,9 +1,9 @@
 Welcome to the Strategy_game wiki!
 
 Документация по инвокерам:
-
-[Invoker](https://github.com/gurovic/Strategy_game/wiki/Invoker)
-[InvokerReport](https://github.com/gurovic/Strategy_game/wiki/InvokerReport)
+> Invoker
+> > [Invoker](https://github.com/gurovic/Strategy_game/wiki/Invoker)
+> > [InvokerReport](https://github.com/gurovic/Strategy_game/wiki/InvokerReport)
 
 [InvokerMultiRequestPriorityQueue](https://github.com/gurovic/Strategy_game/wiki/InvokerMultiRequestPriorityQueue)
 [InvokerPool](https://github.com/gurovic/Strategy_game/wiki/Invoker-Pool)
