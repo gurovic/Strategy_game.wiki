@@ -14,6 +14,6 @@
 -----
 
 # InvokerStatus
-Enum, содержащий два статуса для 'Invoker':
+Enum, содержащий два статуса для `Invoker`:
 - FREE
 - WORKING
