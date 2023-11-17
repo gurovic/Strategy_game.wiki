@@ -13,15 +13,15 @@
 
 #### Методы
 
-- `__init__(self, invoker_requests, priority)`
+- `__init__(self, invoker_requests, priority)` -
     Список `invoker_requests`, необходимых для запуска, а так же приоритет текущего `InvokerMultiRequest`
-- `__lt__(self, other)`
+- `__lt__(self, other)` -
 	Метод(Вернуть True, если должно выполниться быстрее чем `other` и False иначе), позволяющий сравнивать два `InvokerMultiRequest` и выделять более приоритетный.
-- `start(self)`
+- `start(self)` -
     Класс, создавший `InvokerMultiRequest` использует этот метод, чтобы добавить `InvokerMultiRequest` в очередь. `IMR.start()`.
-- `run(self, invokers)`
+- `run(self, invokers)` - 
 	`InvokerMultiRequestPriorityQueue` использует этот метод, чтобы запустить текущий `InvokerMultiRequest`, передавая необходимые `Invoker`. `InvokerMultiRequest` запускает метод `run` у каждого своего `InvokerRequest` с выбранным `Invoker`.
-- `notify(self, invoker_report)`
+- `notify(self, invoker_report)` - 
 	Собирает все `InvokerReport` от своих `InvokerRequest`. Когда все `InvokerReport` собраны, запускает метод `notify` у своих `subscribers`, передавая массив собранных `InvokerReport`.
 
 #### Взаимодействие:
