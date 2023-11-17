@@ -1,46 +1,19 @@
 #### Определение
 
-_`InvokerPool`_ - класс, который хранит в себе все `Invoker` и поддерживает информацию об их статусе.  
-`InvokerPool` будет присылать всю информацию о запусках его различных методов в лог через `Logger`
+`InvokerPool` - класс, отвечающий за хранение, поддержание и распределение `Invoker` между другими классами.
 
-`InvokerPool` является `Singleton` классом
+#### Атрибуты
 
----
+- `all_invokers_count` - Количество `Invoker`, содержащееся в текущем `InvokerPool`.
+- `all_invokers` - Список самих `Invoker`, в текущем `InvokerPool`.
+- `free_invokers_count` - Параметр, возращающий количество свободных `Invoker` в текущем `InvokerPool`.
 
-#### Переменные которые хранит `InvokerPool`
+#### Публичные методы
 
-##### Константы
+- `__init__(self, max_invoker_count)` -
+    -  Инициализирует текущий `InvokerPool` и добавляет в него необходимое количество `Invoker`.
+    -  `get(self, need_count)` - Возвращает массив из `Invoker` необходимого размера, в случае недостаточно количества `Invoker` возращает `LowInvokerCap` as `Exceptions`.
 
-- `GET_FREE_INVOKERS_COUNT_INVOKERS` - текст для логирования запросов на взятие количества свободных `Invoker`
-- `FREE_INVOKER` - текст для логирования запросов на освобождение какого-либо `Invoker`
-- `GET_INVOKERS` - текст для логирования запросов на занятие некоторых `Invoker`
-##### Другие Переменные
-
-- `all_invokers_count` - количество всех `Invoker`,  берется из `SETTINGS.py`
-- `invoker_multi_request_priority_queue` - ссылка на `InvokerMultiRequestPriorityQueue`
-- `free_invokers_count` - количество свободных `Invoker`
-- `all_invokers` - список всех `Invoker`
-
----
-
-#### Глобальные функции `InvokerPool`
-
-- `__init__`
-    1. Метод инициализирует все переменные из списка **"Другие переменные"**
-    2. Создаёт инвокеры. Их количество прописано в переменной класса `all_invokers_count`
-    
-- `get_free_invokers_count`
-    1. Вызывается `InvokerMultiRequestPriorityQueue` для понимания количества свободных `Invoker`
-    2. Метод возвращает количество `Invoker` у которых статус **FREE**
-- `free`
-    1. Метод вызывается `InvokerRequest` после завершение его работы с данным ему `Invoker`
-    2. Метод принимает `id` `Invoker`, затем обновляет количество свободных `Invoker` и меняет статус по `id` с **WORKING** на **FREE**
-- `get(need_count)`
-    1. Метод вызывается `InvokerMultiRequestPriorityQueue` и принимает количество нужных ему `Invoker` после чего `InvokerPool` меняет статус такого количества `Invoker` с **FREE** на **WORKING** и возвращает список `id` `Invoker`, статус которых он поменял.
-
----
-#### С какими классами взаимодействует `InvokerPool`
-
-- `InvokerMultiRequestPriorityQueue` - вызывает метод `get` у `InvokerPool`, когда нужно будет забронировать какое-то кол-во инвокеров
-- `InvokerRequest` - вызывает метод `free`, когда он получил `InvokerReport`, в метод передает `id` Инвокера
-- `Logger`
+#### Взаимодействие:
+- `InvokerMultiRequestPriorityQueue` может запросить `IP.free_invokers_count` и получить количество свободных `Invoker`. В случае, если `Invoker` достаточно для какой-то задачи, то запросить `IP.get(need_count)` для получения массива свободных `Invoker`.
+- `Invoker` сам освобождает себя при завершении своей работы.
