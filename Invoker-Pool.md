@@ -10,7 +10,7 @@
 
 #### Публичные методы
 
-- `__init__(self, max_invoker_count)` - Инициализирует текущий `InvokerPool` и добавляет в него необходимое количество `Invoker`. Всем инициализированным `Invoker` назначает параметр `callback_free_myself` равным self.free.
+- `__init__(self, max_invoker_count)` - Инициализирует текущий `InvokerPool` и добавляет в него необходимое количество `Invoker`. Всем инициализированным `Invoker` назначает параметр `callback_free_myself` равным `self.free`.
 -  `get(self, need_count)` - Возвращает массив из `Invoker` необходимого размера, в случае недостаточно количества `Invoker` возращает `LowInvokerCap` as `Exceptions`.
 
 #### Взаимодействие:
