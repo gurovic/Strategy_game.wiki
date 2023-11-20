@@ -4,6 +4,7 @@
 ## Атрибуты	
 - `status` - значение из `InvokerStatus` (по дефолту FREE)
 - `environment` - подкласс `InvokerEnvironment` (если в настройках используется параметр `USE_DOCKER`, то это `DockerEnvironment`, иначе `NormalEnvironment`)
+- `callback_free_myself` - указатель на функцию, являющуюся методом free у InvokerPool можно запустить как `self.callback_free_myself(self)`.
 
 ## Методы
 - `__init__(self)` - заполняет аттрибуты стандартными значениями.
