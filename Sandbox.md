@@ -7,5 +7,5 @@
 
 # Методы
 - `__init__(game,strategy)` - создает `Battle`, который получает на вход `game` и `strategy`
-- `run_battle` - метод, запускает созданный в `__init__` `Battle`
+- `run_battle()` - метод, запускает созданный в `__init__` `Battle`
 - `notify(report)` - метод, который вызывается `Battle` и возвращает `report`
