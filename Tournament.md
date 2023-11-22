@@ -4,7 +4,6 @@
 
 # Поля `Tournament`
 - `name`
-- `battles` - список проведенным `Battles`
 - `game` - `Game`, по которой проводится `Tournament`
 - `players` - `Players`, через вспомогательный класс `PlayerInTournament`
 - `system` - `TournamentSystem`, класс - система по которой проводится турнир
