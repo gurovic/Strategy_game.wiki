@@ -23,6 +23,7 @@
 <hr>
 
 # С какими классами взаимодействует `Tournament`
-- `PlayersInTournament`
-- `Game`
-- `Battle`
+- `TournamentSystemXXX` - дочерний класс от `TournamentSystem`, где вместо ХХХ будет название типа 
+- `PlayersInTournament` - взаимодействует через `TournamentSystem`
+- `Game` - взаимодействует через `TournamentSystem`
+- `Battle` - взаимодействует через `TournamentSystem`
