@@ -3,14 +3,16 @@
 
 ## Атрибуты	
 - `status` - значение из `InvokerStatus` (по дефолту FREE)
-- `environment` - подкласс `InvokerEnvironment` (если в настройках используется параметр `USE_DOCKER`, то это `DockerEnvironment`, иначе `NormalEnvironment`)
+- `environment` - подкласс `InvokerEnvironment` (если в настройках используется параметр `USE_DOCKER`, то это `DockerEnvironment`, иначе `NormalEnvironment`), в который передаётся метод `notify`.
 - `callback_free_myself` - указатель на функцию, являющуюся методом free у InvokerPool можно запустить как `self.callback_free_myself(self)`.
+- `_callback` - функция, получающая параметр `InvokerReport`
 
 ## Методы
 - `__init__(self)` - заполняет аттрибуты стандартными значениями.
-- `run(self, command, files=None, preserve_files=None, timelimit=None, callback=None)` - метод, отвечающий за запуск `environment.launch` с параметрами command, filesystem (создаётся из files), preserve_files и timelimit. По выполнению запуска генерирует репорт и отправляет его на callback.
-- `make_report(self, result) -> InvokerReport` - метод, отвечающая за генерацию из `RunResult` объекта модели `InvokerReport`.
-- `send_report(self, report, callback=None)` - метод, отвечающая за отправку report на callback, если таковой присутствует.
+- `run(self, command, files=None, preserve_files=None, timelimit=None, callback=None) -> InvokerProcess` - метод, отвечающий за запуск `environment.launch` с параметрами command, filesystem (создаётся из files), preserve_files и timelimit. Назначает в атрибут `_callback` полученный параметр `callback`. Возвращает `InvokerProcess`
+- `notify(self, result)` - получает `RunResult`, вызывает `make_report` и передаёт полученный `InvokerReport` в `send_report`.
+- `make_report(self, result) -> InvokerReport` - метод, отвечающий за генерацию из `RunResult` объекта модели `InvokerReport`.
+- `send_report(self, report)` - метод, отвечающий за отправку report на callback, если таковой присутствует. После отправки назначает None в `_callback`.
 
 -----
 
