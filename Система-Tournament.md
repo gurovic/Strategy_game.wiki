@@ -19,7 +19,7 @@
 
 ## Методы:
 - `run_tournament` - запускает турнир, а также решает какие `Battle` запускать дальше. Когда все `Battle` были проведены, вызывает `finish`.
-- `write_battle_result` - изменяет для каждого игрока, участника батла, его результаты в турнире (`number_of_wins`, `score`)
+- `write_battle_result` - изменяет для каждого игрока, участника батла, его результаты в турнире (`number_of_wins`, `number_of_points`)
 - `finish` - все что надо сделать после завершения всех батлов, в конце изменяет `tournament.counting_results_status`
 - `counting_places` - для каждого игрока вычисляет `place` (вызывается в `finish`)
 <hr>
