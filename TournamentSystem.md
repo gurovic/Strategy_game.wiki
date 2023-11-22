@@ -21,7 +21,7 @@
 - `Battle` - запускается в `start`
 <hr>
 
-# Класс `PlayersInTournament`
+# Класс `PlayerInTournament`
 - `score` - очки игрока в турнире
 - `place` - место игрока в турнире
 - `number_of_wins` - количество побед игрока в турнире
