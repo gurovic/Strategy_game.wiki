@@ -11,7 +11,7 @@
 - `__init__(self, tournament)`
 - `run_tournament` - запускает турнир. У дочерних классов здесь будет код, отвечающий за проведение турнира по их системе.
 - `calculate_places` - расчитывает место каждого участника.
-- `finish` - вызывается при завершении турнира. Изменяет `tournament.running_results_status` на `ended`, изменяет `tournament.end_time` и.т.д
+- `finish` - вызывается при завершении турнира. Изменяет `tournament.running_results_status` на `"ended"`, изменяет `tournament.end_time` и.т.д
 - `write_battle_result(self, battle)` - вызывается после проведения `Battle`. Изменяет `score` участников.
 - `notify` - запускается при каждом возвращении подписки. 
 <hr>
