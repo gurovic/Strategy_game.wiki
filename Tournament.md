@@ -21,12 +21,14 @@
 Обращается к классу `TournamentSystem`, которая вызывает нужные `Battle`
 и считает по сгенерированным `Battle` очки участников.
 <hr>
+
 # Класс `PlayerInTournament`
 - `score` - очки игрока в турнире
 - `place` - место игрока в турнире
 - `number_of_wins` - количество побед игрока в турнире
 - `player_in_battle` - объект типа `PLayersInBattles`. Это поле используется в `Battle`
 <hr>
+
 # С какими классами взаимодействует `Tournament`
 - `TournamentSystemXXX` - дочерний класс от `TournamentSystem`, где вместо ХХХ будет название типа 
 - `PlayersInTournament` - взаимодействует через `TournamentSystem`
