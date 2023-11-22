@@ -10,7 +10,6 @@
 - `start_time` - время начала турнира
 - `end_time` - время окончания турнира
 - `running_results_status` - состояние запуска батлов турнира
-- `status` - статус турнира (`active`/`ended`).
 <hr>
 
 # Методы `Tournament`
