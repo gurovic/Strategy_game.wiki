@@ -8,9 +8,11 @@
 <hr>
 
 # Методы `TournamentSystem`
--
+- `__init__(self, players)`
+- `start(self)` - запускает турнир. У дочерних классов здесь будет код, отвечающий за проведение турнира по их системе.
 <hr>
 
 # С какими классами взаимодействует `TournamentSystem`
 - `PlayersInTournament`
 - `Game`
+- `Battle` - запускается в `start`
