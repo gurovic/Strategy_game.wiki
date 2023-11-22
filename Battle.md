@@ -5,7 +5,7 @@
 
 # Атрибуты
 * `game` - игра, по которой происходят  
-* `players` - список объектов класса <b style="color: #cf8e6d;">PlayersInBattle</b>, это список всех игроков, участвующих в данном `Battle`
+* `players` - ссылка на объекты класса Player (через класс PlayerInBattle)
 * `status` - переменная типа <b style="color: #cf8e6d;">boolean</b>, показывающая был ли проведен этот `Battle`
 * `time_start` - время начала `Battle`
 * `time_finish` - время конца `Battle`
