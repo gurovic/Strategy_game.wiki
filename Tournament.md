@@ -9,8 +9,7 @@
 - `system` - `TournamentSystem`, класс - система по которой проводится турнир
 - `start_time` - время начала турнира
 - `end_time` - время окончания турнира
-- `answers_sending_status` - состояние принятия/непринятия решений участников турниром
-- `counting_results_status` - состояние подсчёта результатов турнира
+- `running_results_status` - состояние запуска батлов турнира
 - `status` - статус турнира (`active`/`ended`).
 <hr>
 
