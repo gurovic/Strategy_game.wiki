@@ -4,7 +4,7 @@
 
 # Поля `TournamentSystem`
 - `tournament` - турниры, которому соответствует турнирная система.
-- `battles` - список проведенных `Battles`
+- `battles` - список проведенных `Battle`
 <hr>
 
 # Методы `TournamentSystem`
