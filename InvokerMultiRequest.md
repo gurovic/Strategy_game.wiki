@@ -1,6 +1,6 @@
 #### Определение
 
-`InvokerMultiRequest` - класс, отвечающий за хранение в себе списка `InvokerRequest`, необходимых для запуска. Обеспечивает сбор `InvokerReport` с каждого `InvokerRequest`, а затем передачу всех `InvokerReport` суммарно всем `subscribers`.
+`InvokerMultiRequest` - класс, отвечающий за хранение в себе списка `InvokerRequest`, необходимых для запуска. Обеспечивает сбор `InvokerProcess` и `InvokerReport` с каждого `InvokerRequest`, а затем передачу их всем `subscribers`.
 
 #### Атрибуты
 
@@ -23,8 +23,10 @@
 	`InvokerMultiRequestPriorityQueue` использует этот метод, чтобы запустить текущий `InvokerMultiRequest`, передавая необходимые `Invoker`. `InvokerMultiRequest` запускает метод `run` у каждого своего `InvokerRequest` с выбранным `Invoker`.
 - `notify(self, invoker_report)` - 
 	Собирает все `InvokerReport` от своих `InvokerRequest`. Когда все `InvokerReport` собраны, запускает метод `notify` у своих `subscribers`, передавая массив собранных `InvokerReport`.
+- `send_processes(self, process)` - собирает все запущенные `InvokerProcess` от своих `InvokerRequest`. Собранные `InvokerProcess` передаются всем `subscribers` через метод `notify_processes`.
 
 #### Взаимодействие:
 - `InvokerMultiRequest` добавляет себя в `InvokerMultiRequestPriorityQueue` для последующего запуска.
 - `InvokerMultiRequest` запускает имеющиеся `InvokerRequest` и получает от них `InvokerReport`.
 - `InvokerMultiRequest` запускает метод `notify` у всех своих `subscribers`.
+- `InvokerMultiRequest` запускает метод `notify_processes` у всех своих `subscribers`.
