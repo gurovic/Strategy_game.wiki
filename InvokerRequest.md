@@ -13,8 +13,8 @@
 
 #### Публичные методы
 
-- `__init__(self, command, files=None, preserve_files=None, callback=None)`
-    -  Сохранение параметров команды, файлов, сохранения файлов и `callback` в себя до момента запуска.
+- `__init__(self, command, files=None, preserve_files=None, report_callback=None, process_callback=None)`
+    -  Сохранение параметров команды, файлов, сохранения файлов и callback в себя до момента запуска.
 
 - `run(self, invoker)` `InvokerMultiRequest` использует этот метод при запуске содержащихся объектов `InvokerRequest`.
     
