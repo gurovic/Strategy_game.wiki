@@ -20,9 +20,3 @@
 - `Game`
 - `Battle` - запускается в `start`
 <hr>
-
-# Класс `PlayerInTournament`
-- `score` - очки игрока в турнире
-- `place` - место игрока в турнире
-- `number_of_wins` - количество побед игрока в турнире
-- `player_in_battle` - объект типа `PLayersInBattles`. Это поле используется в `Battle`
