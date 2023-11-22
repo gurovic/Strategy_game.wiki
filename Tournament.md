@@ -1,12 +1,12 @@
 # Определение
-*`Tournament`* - модель который хранит в себе все данные о турнире: результаты `Battle`, `PlayersInTournament`, таблицу лидеров.
+*`Tournament`* - модель который хранит в себе все данные о турнире: результаты `Battle`, `PlayerInTournament`, таблицу лидеров.
 <hr>
 
 # Поля `Tournament`
 - `name`
 - `battles` - список проведенным `Battles`
 - `game` - `Game`, по которой проводится `Tournament`
-- `players` - `Players`, через вспомогательный класс `PlayersInTournament`
+- `players` - `Players`, через вспомогательный класс `PlayerInTournament`
 - `system` - `TournamentSystem`, класс - система по которой проводится турнир
 - `start_time` - время начала турнира
 - `end_time` - время окончания турнира
