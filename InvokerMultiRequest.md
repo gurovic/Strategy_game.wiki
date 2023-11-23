@@ -7,7 +7,7 @@
 - `subscribers` - Классы, которым, после завершения программы, необходимо вызвать метод `notify` и передать список `InvokerReport`.
 - `claimed_reports` - Список уже собранных `InvokerReport` с завершенных `Invoker`.
 - `invoker_requests` - Список `InvokerRequest`, которые необходимо запустить.
-- `invoker_requests_count` - Количество `InvokerRequest`, необходимых для запуска.
+- `invoker_requests_count` - Количество `InvokerRequest` в `invoker_requests`.
 - `invoker_request_ended` - Количество завершенных `InvokerRequest` в определенный момент времени.
 - `priority` - Приоритет `InvokerMultiRequest` в очереди. Чем выше приоритет, тем быстрее выполнится `InvokerMultiRequest`.
 
