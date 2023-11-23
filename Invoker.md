@@ -43,7 +43,15 @@ Enum, содержащий два статуса для `Invoker`:
 -----
 
 # InvokerProcess
-Подкласс `subprocess.Popen`, отслеживающий собственное выполнение и вызывающий `callback` по завершению.
+Абстрактный класс, хранящий в себе процесс запущенной команды и отвечающий за коммуникацию её с другими классами.
+
+## Методы
+- `communicate(input=None)` - получает текстовую информацию и возвращает объект выходных данных и ошибок с методом `read`.
+
+-----
+
+# NormalProcess
+Подкласс `subprocess.Popen` и `InvokerProcess`, отслеживающий собственное выполнение и вызывающий `callback` по завершению.
 
 **нужно будет сделать абстрактным классом.**
 
@@ -53,7 +61,7 @@ Enum, содержащий два статуса для `Invoker`:
 
 ## Методы
 - `__init__(self, *args, callback=None, **kwargs)` - вызывает инициализирующую функцию у `super` класса, а также сохраняет `callback` и запускает метод `register_callback`.
-- `register_callback(self, callback)` - запускает метод `__wait_for_end` метод в потоке `Thread` и передаёт параметр self.
+- `register_callback(self, callback)` - запускает метод `_wait_for_end` метод в потоке `Thread` и передаёт параметр self.
 - `__wait_for_end(self)` - метод проверяет процесс на выполнение через `wait` (также отслеживает ошибку `TimeourExpired`) и по завершению выполняет метод `send_result`.
 - `send_result(self)` - отправляет результат на `callback`
 - `run_result` - property, хранящий в `_run_result` объект `RunResult`. Если `_run_result` не назначен, а программа завершилась, то генерирует `RunResult` и присваивает его атрибуту. В противном случае возвращает None.
@@ -78,7 +86,7 @@ Enum, содержащий два статуса для `Invoker`:
 
 ## Методы
 - `initialize_workdir(file_system=None)` - создаёт временную рабочую директорию и размещает в ней переданные файлы (если они есть).
-- `launch(self, command, file_system=None, preserve_files=None, timelimit=None)` - запускает команду в рабочей директории.
+- `launch(self, command, file_system=None, preserve_files=None, timelimit=None)` - запускает команду в рабочей директории. Возвращает `NormalProcess`.
 
 -----
 
