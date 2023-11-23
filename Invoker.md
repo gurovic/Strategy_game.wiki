@@ -51,7 +51,7 @@ Enum, содержащий два статуса для `Invoker`:
 
 ## Методы
 - `__init__(self, *args, callback=None, **kwargs)` - вызывает инициализирующую функцию у `super` класса, а также сохраняет `callback` и запускает метод `register_callback`.
-- `register_callbacl(self, callback)` - запускает метод `__wait_for_end` метод в потоке `Thread` и передаёт параметр self.
+- `register_callback(self, callback)` - запускает метод `__wait_for_end` метод в потоке `Thread` и передаёт параметр self.
 - `__wait_for_end(self)` - метод проверяет процесс на выполнение через `wait` (также отслеживает ошибку `TimeourExpired`) и по завершению выполняет метод `send_result`.
 - `send_result(self)` - отправляет результат на `callback`
 - `run_result` - property, хранящий в `_run_result` объект `RunResult`. Если `_run_result` не назначен, а программа завершилась, то генерирует `RunResult` и присваивает его атрибуту. В противном случае возвращает None.
