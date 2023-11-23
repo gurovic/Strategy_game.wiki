@@ -18,7 +18,7 @@
 - `__lt__(self, other)` -
 	Метод(Вернуть True, если должно выполниться быстрее чем `other` и False иначе), позволяющий сравнивать два `InvokerMultiRequest` и выделять более приоритетный.
 - `start(self)` -
-    Класс, создавший `InvokerMultiRequest` использует этот метод, чтобы добавить `InvokerMultiRequest` в очередь. `IMR.start()`.
+    Класс, создавший `InvokerMultiRequest` использует этот метод, чтобы добавить `InvokerMultiRequest` в очередь.
 - `run(self, invokers)` - 
 	`InvokerMultiRequestPriorityQueue` использует этот метод, чтобы запустить текущий `InvokerMultiRequest`, передавая необходимые `Invoker`. `InvokerMultiRequest` запускает метод `run` у каждого своего `InvokerRequest` с выбранным `Invoker`.
 - `notify(self, invoker_report)` - 
