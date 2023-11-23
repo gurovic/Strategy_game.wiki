@@ -17,6 +17,7 @@
     Список `invoker_requests`, необходимых для запуска, а так же приоритет текущего `InvokerMultiRequest`
 - `__lt__(self, other)` -
 	Метод(Вернуть True, если должно выполниться быстрее чем `other` и False иначе), позволяющий сравнивать два `InvokerMultiRequest` и выделять более приоритетный.
+- `subscribe(self, subscriber)` - добавляет `subcriber` в список `subscribers`.
 - `start(self)` -
     Класс, создавший `InvokerMultiRequest` использует этот метод, чтобы добавить `InvokerMultiRequest` в очередь.
 - `run(self, invokers)` - 
