@@ -9,7 +9,7 @@
 
 ## Методы
 - `__init__(self)` - заполняет аттрибуты стандартными значениями.
-- `run(self, command, files=None, preserve_files=None, timelimit=None, callback=None) -> InvokerProcess` - метод, отвечающий за запуск `environment.launch` с параметрами command, список подгруженных files, preserve_files и timelimit. Назначает в атрибут `_callback` полученный параметр `callback`. Возвращает `InvokerProcess`
+- `run(self, command, files=None, preserve_files=None, timelimit=None, callback=None) -> InvokerProcess` - метод, отвечающий за запуск `environment.launch` с параметрами command, список `File` подгруженных из files, preserve_files и timelimit. Назначает в атрибут `_callback` полученный параметр `callback`. Возвращает `InvokerProcess`
 - `notify(self, result)` - получает `RunResult`, вызывает `make_report` и передаёт полученный `InvokerReport` в `send_report`.
 - `make_report(self, result) -> InvokerReport` - метод, отвечающий за генерацию из `RunResult` объекта модели `InvokerReport`.
 - `send_report(self, report)` - метод, отвечающий за отправку report на callback, если таковой присутствует. После отправки назначает None в `_callback`.
