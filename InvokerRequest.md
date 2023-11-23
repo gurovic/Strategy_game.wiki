@@ -18,7 +18,7 @@
 
 - `run(self, invoker)` `InvokerMultiRequest` использует этот метод при запуске содержащихся объектов `InvokerRequest`.
     
-    1. `InvokerRequest` запускает предоставленный `Invoker` с сохраненными ранее параметрами и передаёт в него `notify` как `callback`. Запускает `notify_process` с полученным `InvokerProcess`.
+    1. `InvokerRequest` запускает метод `run` предоставленного `Invoker` с сохраненными ранее параметрами и передаёт в него `notify` как `callback`. Запускает `notify_process` с полученным `InvokerProcess`.
 - `notify(self, report)` Запускает `report_callback` с аргументом `report`.
 - `notify_process(self, process)` Запускает `process_callback` с аргументом `process`.
 
