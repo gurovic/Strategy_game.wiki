@@ -3,7 +3,7 @@
 
 ## Атрибуты	
 - `status` - значение из `InvokerStatus` (по дефолту FREE)
-- `environment` - подкласс `InvokerEnvironment` (если в настройках используется параметр `USE_DOCKER`, то это `DockerEnvironment`, иначе `NormalEnvironment`), в который передаётся метод `notify`.
+- `environment` - подкласс `InvokerEnvironment` (если в настройках используется параметр `USE_DOCKER`, то это `DockerEnvironment`, иначе `NormalEnvironment`), в который аргументом передаётся метод `notify` от `Invoker`.
 - `callback_free_myself` - указатель на функцию, являющуюся методом free у InvokerPool можно запустить как `self.callback_free_myself(self)`.
 - `_callback` - функция, получающая параметр `InvokerReport`
 
@@ -62,7 +62,7 @@ Enum, содержащий два статуса для `Invoker`:
 Абстрактный класс, определяющий методы запуска программ в изолированной среде.
 
 ## Атрибуты
-- `callback` - функция, на которую будет отправляться информация об окончании выполнения. Должна принимать аргументом `RunResult`.
+- `callback` - метод `Invoker.notify`. Должна принимать аргументом `RunResult`.
 
 ## Методы
 - `launch(self, command, file_system=None, preserve_files=None, timelimit=None)` - абстрактный метод запуска программы. Возвращает `InvokerProcess`.
