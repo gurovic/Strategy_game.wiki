@@ -18,6 +18,6 @@
 
 # С какими классами взаимодействует `TournamentSystem`
 - `PlayersInTournament`
-- `Game`
+- `Tournament`
 - `Battle` - запускается в `run_tournament`
 <hr>
