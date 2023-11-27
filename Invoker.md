@@ -9,7 +9,7 @@
 
 ## Методы
 - `__init__(self)` - заполняет аттрибуты стандартными значениями.
-- `run(self, command, files=None, preserve_files=None, timelimit=None, callback=None) -> InvokerProcess` - метод, отвечающий за запуск `environment.launch` с параметрами command, список `File` подгруженных из files, preserve_files и timelimit. Назначает в атрибут `_callback` полученный параметр `callback`. Возвращает `InvokerProcess`
+- `run(self, command, files=None, preserve_files=None, timelimit=None, label=None, callback=None) -> InvokerProcess` - метод, отвечающий за запуск `environment.launch` с параметрами command, список `File` подгруженных из files, preserve_files и timelimit. Назначает в атрибут `_callback` полученный параметр `callback`. Возвращает `InvokerProcess`.
 - `notify(self, result)` - получает `RunResult`, вызывает `make_report` и передаёт полученный `InvokerReport` в `send_report`.
 - `make_report(self, result) -> InvokerReport` - метод, отвечающий за генерацию из `RunResult` объекта модели `InvokerReport`.
 - `send_report(self, report)` - метод, отвечающий за отправку report на callback, если таковой присутствует. После отправки назначает None в `_callback`.
@@ -27,6 +27,8 @@ Enum, содержащий два статуса для `Invoker`:
 Датакласс, хранящий в себе результат запуска команды в 'envirnoment'.
 
 ## Атрибуты
+- `label` - опциональное наименование `InvokerRequest`.
+
 - `command` - запущенная команда.
 - `output` - лог выполнения программы.
 - `exit_code` - код завершения программы.
@@ -48,11 +50,12 @@ Enum, содержащий два статуса для `Invoker`:
 
 
 ## Атрибуты
+- `label` - опциональное наименование `InvokerRequest`.
 - `callback` - функция, вызываемая по завершению процесса и получающая на вход `RunResult`.
 - `_run_result` - `RunResult` процесса, устанавливается по завершению программы.
 
 ## Методы
-- `__init__(self, *args, callback=None, **kwargs)` - вызывает инициализирующую функцию у `super` класса, а также сохраняет `callback` и запускает метод `register_callback`.
+- `__init__(self, *args, label=None, callback=None, **kwargs)` - вызывает инициализирующую функцию у `super` класса, а также сохраняет `label` и `callback`, запуская для него метод `register_callback`.
 - `register_callback(self, callback)` - запускает метод `_wait_for_end` метод в потоке `Thread` и передаёт параметр self.
 - `__wait_for_end(self)` - метод проверяет процесс на выполнение через `wait` (также отслеживает ошибку `TimeourExpired`) и по завершению выполняет метод `send_result`.
 - `send_result(self)` - отправляет результат на `callback`
