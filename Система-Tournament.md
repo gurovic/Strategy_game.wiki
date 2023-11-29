@@ -22,6 +22,7 @@
 - `write_battle_result` - изменяет для каждого игрока, участника батла, его результаты в турнире (`number_of_wins`, `number_of_points`)
 - `finish` - все что надо сделать после завершения всех батлов, в конце изменяет `tournament.counting_results_status`
 - `counting_places` - для каждого игрока вычисляет `place` (вызывается в `finish`)
+- `notify` - вызывается при завершении battle.
 <hr>
 
  # Взаимодействие
