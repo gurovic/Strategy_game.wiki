@@ -4,8 +4,10 @@
 - `battle` - создается в `__init__`
 - `game` - получается в `__init__`
 - `strategy` - получается в `__init__`
+- `report` - репорт получается от `Battle`
+- `creator` - функция куда надо будет вернуть репорт после его получения
 
 # Методы
-- `__init__(game,strategy)` - создает `Battle`, который получает на вход `game` и `strategy`
+- `__init__(game,strategy,creator)` - создает `Battle`, который получает на вход `game` и `strategy` и `creator` (функция куда надо будет вернуть `self.report`)
 - `run_battle()` - метод, запускает созданный в `__init__` `Battle`
-- `get_report()` - метод, который вызывает `self.battle.get_report` и возвращает `report`
+- `notify(report)` - функция которая передается в `Battle` при его создании и которая получает от него `report`
