@@ -1,1 +1,1 @@
-You can look for the frontend draft in Figma [here](https://www.figma.com/file/ULyqUnjT1bV0tq49plLgct/Strategy-game-design-draft?type=design&node-id=6-48&mode=design&t=7UjPSKEX4BYTwP2I-0)
+You can look for the frontend draft in Figma [here](https://www.figma.com/file/ULyqUnjT1bV0tq49plLgct/Strategy-game-design-draft?type=design&node-id=6%3A48&mode=design&t=7UjPSKEX4BYTwP2I-1)
