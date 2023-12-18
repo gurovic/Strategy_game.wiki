@@ -6,7 +6,7 @@ Battle - класс, который хранит всю информацию о�
 # Атрибуты
 * `subscriber` - класс которому нужен результат `Battle` 
 * `game` - игра, по которой происходит `Battle` 
-* `players` - словарь PlayerInTournament(ключ это номер стратегии в битве, значение PlayerInTournament)
+* `players` -  список PlayerInTournament
 * `status` - переменная типа <b style="color: #cf8e6d;">boolean</b>, показывающая был ли проведен этот `Battle`
 * `time_start` - время начала `Battle`
 * `time_finish` - время конца `Battle`
