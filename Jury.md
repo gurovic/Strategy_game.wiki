@@ -4,5 +4,5 @@ Jury - класс с помощью которого происходит вза
 * `invoker_multi_request` - объект `InvokerMultiRequest`
 
 Методы:
-* `get_strategies_processes` - получает процессы запускаемых стратегий
+* `get_strategies_processes` - получает процессы запускаемых стратегий и как-то их упорядочивает.
 * `get_play_process` - получает процесс запускаемого play
