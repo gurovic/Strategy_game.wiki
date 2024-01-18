@@ -15,3 +15,7 @@ Welcome to the Strategy_game wiki!
 [InvokerMultiRequest](https://github.com/gurovic/Strategy_game/wiki/InvokerMultiRequest)
 
 [InvokerRequest](https://github.com/gurovic/Strategy_game/wiki/InvokerRequest)
+
+Фронтенд:
+
+[Фронтенд](https://github.com/gurovic/Strategy_game/wiki/Frontend-draft)
