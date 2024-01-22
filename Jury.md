@@ -1,8 +1,8 @@
 Jury - класс с помощью которого происходит взаимодействие между `play` и стратегиями во время проведения `battle`.
 
 Атрибуты:
-* `play_invoker_request` - `InvokerProcess` play
-* `strategy_invoker_requests` - список `InvokerProcess` стратегий
+* `play_process` - `InvokerProcess` play
+* `strategies_process` - список `InvokerProcess` стратегий
 * `game_state` - состояние игры (play, end)
 
 Методы:
