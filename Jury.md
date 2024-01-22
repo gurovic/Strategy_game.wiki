@@ -11,3 +11,8 @@ Jury - класс с помощью которого происходит вза
 * `get_play_process` - получает процесс запускаемого play
 * `read_play` - читает буфер play
 * `send_to_strategy(number_of_strategy, data)` - отправляет стратегии информацию
+
+# Связанные классы
+## InvokerMultiRequest
+атрибуты
+* `type` - тип (play, strategy)
