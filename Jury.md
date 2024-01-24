@@ -5,14 +5,12 @@ Jury - класс с помощью которого происходит вза
 * `play_invoker_request` - `invoker_request` для текущего `battle`
 * `strategies_invoker_requests` - `invoker_request` для стратегий `battle`
 * `play_process` - `invoker_process` `play`- a
+* `strategies_process` - `invoker_process` стратегий.
+* `game_state` - состояние игры
 
 Методы:
-* `__init__` - получает список стратегий и `play` для `battle`
-* `run` - запускает процесс `battle`
-* `get_strategies_processes_stdout` - получает вывод запускаемых стратегий
-* `get_play_process` - получает процесс запускаемого play
-* `read_play` - читает буфер play
-* `send_to_strategy(number_of_strategy, data)` - отправляет стратегии информацию
+* `__init__` - получает список стратегий и `play` для `battle`(`invoker_request` и `invoker_multi_request`)
+* `perform_play_command` - запускает цикл `battle`
 
 # Связанные классы
 ## InvokerMultiRequest
