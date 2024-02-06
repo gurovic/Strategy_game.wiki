@@ -10,7 +10,7 @@ Jury - класс с помощью которого происходит вза
 
 Методы:
 * `__init__` - получает список стратегий и `play` для `battle`(`invoker_request` и `invoker_multi_request`)
-* `perform_play_command` - запускает цикл `battle`
+* `perform_play_command` - проделывает одну итерацию `battle`: собирает `output` по стратегиям и передаёт его `play`, после чего `play` возвращает  информацию по передачи `input` стратегиям. 
 
 # Связанные классы
 ## InvokerMultiRequest
