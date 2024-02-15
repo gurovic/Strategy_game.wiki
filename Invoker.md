@@ -13,6 +13,7 @@
 - `notify(self, result)` - получает `RunResult`, вызывает `make_report` и передаёт полученный `InvokerReport` в `send_report`.
 - `make_report(self, result) -> InvokerReport` - метод, отвечающий за генерацию из `RunResult` объекта модели `InvokerReport`.
 - `send_report(self, report)` - метод, отвечающий за отправку report на callback, если таковой присутствует. После отправки назначает None в `_callback`.
+- `free(self)` - вызывает функцию аттрибута `callback_free_myself`, если он есть, иначе выдаёт ошибку `NoInvokerPoolCallbackData`.
 
 -----
 
