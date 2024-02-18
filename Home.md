@@ -14,7 +14,7 @@ Welcome to the Strategy_game wiki!
 
 [InvokerMultiRequest](https://github.com/gurovic/Strategy_game/wiki/InvokerMultiRequest)
 
-[InvokerRequest](https://www.figma.com/file/ULyqUnjT1bV0tq49plLgct/Strategy-game-design-draft?type=design&node-id=6%3A48&mode=design&t=7UjPSKEX4BYTwP2I-1)
+[InvokerRequest](https://github.com/gurovic/Strategy_game/wiki/InvokerRequest)
 
 Фронтенд:
 
