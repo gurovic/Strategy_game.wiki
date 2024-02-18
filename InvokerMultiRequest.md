@@ -10,6 +10,7 @@
 - `invoker_requests_count` - Количество `InvokerRequest` в `invoker_requests`.
 - `invoker_request_ended` - Количество завершенных `InvokerRequest` в определенный момент времени.
 - `priority` - Приоритет `InvokerMultiRequest` в очереди. Чем выше приоритет, тем быстрее выполнится `InvokerMultiRequest`.
+- `queue_notify_callback` - указатель на функцию, являющуюся методом `notify` у `InvokerMultiRequestPriorityQueue` 
 
 #### Методы
 
