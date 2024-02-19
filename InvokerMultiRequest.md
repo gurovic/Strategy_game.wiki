@@ -25,7 +25,7 @@
 	`InvokerMultiRequestPriorityQueue` использует этот метод, чтобы запустить текущий `InvokerMultiRequest`, передавая необходимые `Invoker`. `InvokerMultiRequest` запускает метод `run` у каждого своего `InvokerRequest` с выбранным `Invoker`.
 - `notify(self, invoker_report)` - 
 	Собирает все `InvokerReport` от своих `InvokerRequest`. Когда все `InvokerReport` собраны, запускает метод `notify` у своих `subscribers`, передавая массив собранных `InvokerReport`.
-- `send_processes(self, process)` - собирает все запущенные `InvokerProcess` от своих `InvokerRequest`. Собранные `InvokerProcess` передаются всем `subscribers` через метод `notify_processes`.
+- `send_processes(self)` - собирает все запущенные `InvokerProcess` от своих `InvokerRequest`. Собранные `InvokerProcess` передаются всем `subscribers` через метод `notify_processes`.
 
 #### Взаимодействие:
 - `InvokerMultiRequest` добавляет себя в `InvokerMultiRequestPriorityQueue` для последующего запуска.
