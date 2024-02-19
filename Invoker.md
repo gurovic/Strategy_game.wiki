@@ -51,15 +51,17 @@ Enum, содержащий два статуса для `Invoker`:
 ## Атрибуты
 - `command` - команда для выполнения.
 - `label` - опциональное наименование `InvokerRequest`.
+- `input_files` - список входных файлов выполнения.
 - `preserve_files` - список файлов для сохранения после окончания выполнения.
 - `timelimit` - ограничение времени выполнения.
 - `callback` - функция, вызываемая по завершению процесса и получающая на вход `RunResult`.
 - `_run_result` - `RunResult` процесса, устанавливается по завершению программы.
+
 - `stdin` - буфер с методом `write` процесса.
 - `stdout` - буфер с методом `read` процесса.
 
 ## Методы
-- `__init__(self, command, label=None, preserve_files=None, timelimit=None, callback=None)` - вызывает инициализирующую функцию у `super` класса, а также сохраняет `label` и `callback`, запуская для него метод `register_callback`.
+- `__init__(self, command, label=None, input_files=None, preserve_files=None, timelimit=None, callback=None)` - вызывает инициализирующую функцию у `super` класса, а также сохраняет `label` и `callback`, запуская для него метод `register_callback`.
 - `register_callback(self, callback)` - запускает метод `_wait_for_end` метод в потоке `Thread` и передаёт параметр self.
 - `wait(self)` - абстрактный метод, отвечающий за ожидание завершения процесса, если выходит за `timelimit` возвращает ошибку `TimeoutExpired`.
 - `kill(self)` - абстрактный метод, отвечающий за У Б И Й С Т В О процесса.
@@ -79,7 +81,7 @@ Enum, содержащий два статуса для `Invoker`:
 - `_process` - объект Popen, выполняющий команду.
 
 ## Методы
-- `__init__(self, process, *args, **kwargs)` - передаются аргументы, process сохраняется в аттрибут `_process`.
+- `__init__(self, *args, work_dir=None, **kwargs)` - передаются аргументы, process сохраняется в аттрибут `_process`.
 
 -----
 
