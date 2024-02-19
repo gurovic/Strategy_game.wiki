@@ -59,19 +59,24 @@ Enum, содержащий два статуса для `Invoker`:
 - `stdout` - буфер с методом `read` процесса.
 
 ## Методы
-- `__init__(self, *args, label=None, callback=None, **kwargs)` - вызывает инициализирующую функцию у `super` класса, а также сохраняет `label` и `callback`, запуская для него метод `register_callback`.
+- `__init__(self, command, label=None, preserve_files=None, timelimit=None, callback=None)` - вызывает инициализирующую функцию у `super` класса, а также сохраняет `label` и `callback`, запуская для него метод `register_callback`.
 - `register_callback(self, callback)` - запускает метод `_wait_for_end` метод в потоке `Thread` и передаёт параметр self.
-- `wait(self)` - метод, отвечающий за ожидание завершения процесса, если выходит за `timelimit` возвращает ошибку `TimeoutExpired`.
+- `wait(self)` - абстрактный метод, отвечающий за ожидание завершения процесса, если выходит за `timelimit` возвращает ошибку `TimeoutExpired`.
+- `kill(self)` - абстрактный метод, отвечающий за У Б И Й С Т В О процесса.
 - `connect(self, input)` - получает на вход текстовый ввод, отправляет его на stdin процесса и ожидает stdout.
 - `_wait_for_end(self)` - метод проверяет процесс на выполнение через `wait` (также отслеживает ошибку `TimeoutExpired`) и по завершению выполняет метод `send_result`.
 - `send_result(self)` - отправляет результат на `callback`
+- `make_run_result(self)` - генерирует `RunResult`.
 - `run_result` - property, хранящий в `_run_result` объект `RunResult`. Если `_run_result` не назначен, а программа завершилась, то генерирует `RunResult` и присваивает его атрибуту. В противном случае возвращает None.
 - `communicate(input=None)` - получает текстовую информацию и возвращает строку выходных данных.
 
 -----
 
 # NormalProcess
-Подкласс `subprocess.Popen` и `InvokerProcess`, отслеживающий собственное выполнение и вызывающий `callback` по завершению.
+Подкласс `InvokerProcess`, отслеживающий собственное выполнение и вызывающий `callback` по завершению.
+
+## Атрибуты
+- `_popen` - объект Popen, выполняющий команду.
 
 -----
 
