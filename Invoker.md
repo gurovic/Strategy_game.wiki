@@ -78,7 +78,7 @@ Enum, содержащий два статуса для `Invoker`:
 - `_process` - объект Popen, выполняющий команду.
 
 ## Методы
-- `__init__(self, *args, work_dir=None, **kwargs)` - передаются аргументы, process сохраняется в аттрибут `_process`.
+- `__init__(self, process, *args, **kwargs)` - передаются аргументы, process сохраняется в аттрибут `_process`.
 
 -----
 
