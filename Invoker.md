@@ -60,7 +60,7 @@ Enum, содержащий два статуса для `Invoker`:
 - `stdout` - буфер с методом `read` процесса.
 
 ## Методы
-- `__init__(self, command, label=None, input_files=None, preserve_files=None, timelimit=None, callback=None)` - вызывает инициализирующую функцию у `super` класса, а также сохраняет `label` и `callback`, запуская для него метод `register_callback`.
+- `__init__(self, label=None, timelimit=None, callback=None)` - вызывает инициализирующую функцию у `super` класса, а также сохраняет `label` и `callback`, запуская для него метод `register_callback`.
 - `register_callback(self, callback)` - запускает метод `_wait_for_end` метод в потоке `Thread` и передаёт параметр self.
 - `wait(self)` - абстрактный метод, отвечающий за ожидание завершения процесса, если выходит за `timelimit` возвращает ошибку `TimeoutExpired`.
 - `kill(self)` - абстрактный метод, отвечающий за У Б И Й С Т В О процесса.
