@@ -16,7 +16,7 @@ Welcome to the Strategy_game wiki!
 
 Compiler, Launcher:
 
-[Compiler, CompilerReport](https://github.com/gurovic/Strategy_game/wiki/Compiler)
+[Compiler, CompilerReport](https://github.com/gurovic/Strategy_game/wiki/Compiler-%D0%B8-CompilerReport)
 
 [Launcher](https://github.com/gurovic/Strategy_game/wiki/Launcher)
 
