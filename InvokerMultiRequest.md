@@ -1,3 +1,5 @@
+# Всё фигня, смотреть в коде
+
 #### Определение
 
 `InvokerMultiRequest` - класс, отвечающий за хранение в себе списка `InvokerRequest`, необходимых для запуска. Обеспечивает сбор `InvokerProcess` и `InvokerReport` с каждого `InvokerRequest`, а затем передачу их всем `subscribers`.
