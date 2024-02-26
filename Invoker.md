@@ -56,8 +56,8 @@ Enum, содержащий два статуса для `Invoker`:
 
 - `_exceeded_timelimit` - вышел ли лимит выполнения по времени.
 
-- `stdin` - буфер с методом `write` процесса.
-- `stdout` - буфер с методом `read` процесса.
+- `stdin` - буфер с методом `write` процесса. # DON'T USE TO COMMUNICATE
+- `stdout` - буфер с методом `read` процесса. # DON'T USE TO COMMUNICATE
 
 ## Методы
 - `__init__(self, label=None, timelimit=None, callback=None)` - вызывает инициализирующую функцию у `super` класса, а также сохраняет `label` и `callback`, запуская для него метод `register_callback`.
