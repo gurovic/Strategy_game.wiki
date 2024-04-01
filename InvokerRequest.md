@@ -10,6 +10,7 @@
 - `label` - опциональное наименование конкретного инвокера для идентификации запускающим кодом связанный с ним `InvokerReport` и `InvokerProcess`.
 - `report_callback` - Опциональная вызываемая функция, получающая аргумент `InvokerReport`.
 - `process_callback` - Опциональная вызываемая функция, получающая аргумент `InvokerProcess`.
+- `process` - объект `InvokerProcess`.
 
 #### Публичные методы
 
@@ -18,7 +19,7 @@
 
 - `run(self, invoker)` `InvokerMultiRequest` использует этот метод при запуске содержащихся объектов `InvokerRequest`.
     
-    1. `InvokerRequest` запускает метод `run` предоставленного `Invoker` с сохраненными ранее параметрами и передаёт в него `notify` как `callback`. Запускает `process_callback` с аргументом `InvokerProcess`.
+    1. `InvokerRequest` запускает метод `run` предоставленного `Invoker` с сохраненными ранее параметрами и передаёт в него `notify` как `callback`. Сохраняет `InvokerProcess` в self.process. Запускает `process_callback` с аргументом `InvokerProcess`.
 - `notify(self, report)` Запускает `report_callback` с аргументом `report`.
 
 #### Взаимодействие:
